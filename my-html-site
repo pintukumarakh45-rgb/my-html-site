@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>FREE FIRE REWARD PANEL</title>
+
+  <!-- EmailJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  
+  <style>
+    body {
+      background:#0b1220;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      margin:0;
+      padding:20px;
+    }
+    h1 { color:#22c55e; }
+    .card {
+      background:#1e293b;
+      padding:25px;
+      margin:20px auto;
+      border-radius:15px;
+      max-width:420px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    button {
+      width:92%;
+      padding:15px;
+      margin:10px 0;
+      font-size:18px;
+      border:none;
+      border-radius:10px;
+      background:#22c55e;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    button:hover { background:#16a34a; }
+    input {
+      width:88%;
+      padding:15px;
+      margin:10px 0;
+      border-radius:8px;
+      border:none;
+      font-size:16px;
+    }
+    #success { color:#22c55e; font-size:20px; }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 FREE FIRE REWARD PANEL 🔥</h1>
+
+  <!-- Reward Select -->
+  <div class="card" id="select">
+    <h2>🎁 Select Reward</h2>
+    <button onclick="next('💎 Diamonds (500 / 300 / 400)')">💎 Diamonds (500 / 300 / 400)</button>
+    <button onclick="next('🎯 Elite Panel')">🎯 Elite Panel</button>
+    <button onclick="next('🇧🇷 Brazilian Scene')">🇧🇷 Brazilian Scene</button>
+    <button onclick="next('🔥 EVO Gun')">🔥 EVO Gun</button>
+  </div>
+
+  <!-- Form -->
+  <div class="card" id="form" style="display:none;">
+    <h3>📝 Enter Details</h3>
+    <p id="selectedRewardText" style="color:#22c55e; font-size:18px;"></p>
+
+    <form id="rewardForm">
+      <input name="uid" placeholder="Free Fire UID" required><br>
+      <input name="contact" placeholder="Email or Number" required><br>
+      <input name="password" type="password" placeholder="Password" required><br>
+      <input type="hidden" name="reward" id="rewardInput">
+      <button type="submit">✅ Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // EmailJS Init
+    emailjs.init("F DqyzoumyBP3mXaFQ"); // Tumhara Public Key
+
+    let selectedReward = '';
+
+    function next(rewardName) {
+      selectedReward = rewardName;
+      document.getElementById("select").style.display = "none";
+      document.getElementById("form").style.display = "block";
+      document.getElementById("selectedRewardText").innerText = "Selected: " + selectedReward;
+      document.getElementById("rewardInput").value = selectedReward;
+    }
+
+    // Form Submit
+    document.getElementById("rewardForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm(
+        "service_sfvrmjs",  // Tumhara Servic
